@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrOOF! — Proud Owner Of Figure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serifLogo: ['Cormorant Garamond', 'Georgia', 'serif']
+          },
+          colors: {
+            slatebrand: {
+              50: '#f2f6fa',
+              100: '#e2eaf3',
+              300: '#9cb3cb',
+              500: '#5e7c9c',
+              700: '#3f5873',
+              800: '#33485e',
+              900: '#273748'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.22s ease-out forwards; }
+
+    /* Fallback icon styling if Lucide CDN is unavailable offline */
+    .icon-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo Block -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="resetFiltersAndGo('Owned')" title="Kembali ke beranda PrOOF!" class="group text-left focus:outline-none">
+          <!-- Adaptive backing so slate-blue logo stays crisp in both Light & Dark Mode -->
+          <div id="brand-logo-frame" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-100 border border-slate-200/90 dark:border-slate-300 shadow-xs group-hover:border-slatebrand-500 transition flex items-center justify-center">
+            <!-- Default Crisp SVG Emblem inspired by PrOOF! logo -->
+            <svg id="proof-svg-logo" viewBox="0 0 280 78" class="h-11 sm:h-12 w-auto select-none" role="img" aria-label="PrOOF! Proud Owner Of Figure">
+              <defs>
+                <linearGradient id="slateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6f8fae" />
+                  <stop offset="55%" stop-color="#4e6b89" />
+                  <stop offset="100%" stop-color="#374e67" />
+                </linearGradient>
+                <clipPath id="oClip">
+                  <circle cx="111" cy="31" r="19" />
+                </clipPath>
+              </defs>
+
+              <!-- PrOOF! Serif Wordmark -->
+              <g fill="url(#slateGrad)" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="52" letter-spacing="-1">
+                <text x="6" y="47">P</text>
+                <text x="37" y="47" font-size="40">r</text>
+              </g>
+              <!-- Decorative ribbon swoosh under r into first O -->
+              <path d="M12 46 Q35 58 63 45 Q79 38 92 43" fill="none" stroke="url(#slateGrad)" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+
+              <!-- First O with character silhouette inside -->
+              <circle cx="111" cy="31" r="21.5" fill="none" stroke="url(#slateGrad)" stroke-width="5.5" />
+              <g clip-path="url(#oClip)">
+                <!-- Soft inner tint -->
+                <circle cx="111" cy="31" r="20" fill="#e9eff6" />
+                <!-- Flowing long hair & ribbon bow silhouette -->
+                <path d="M101 18 C96 14 91 16 93 21 C95 24 99 22 101 21 C99 24 96 24 95 27 C98 28 101 25 103 23 C96 29 93 38 97 48 L119 48 C117 41 116 34 114 28 C113 21 108 17 101 18 Z" fill="#5a7796" />
+                <!-- Face profile & neck -->
+                <path d="M105 22 C110 22 113 26 113 30 C114.5 31 115 32.5 113.5 33.5 C113.8 35.5 113 37 111 37.5 L111 41 L105 41 Z" fill="#6b88a7" />
+                <!-- Shoulder / bust silhouette -->
+                <path d="M102 48 C102 42 107 40 112 41 C116 42 118 45 118 48 Z" fill="#5a7796" />
+              </g>
+
+              <!-- Second O and F! -->
+              <g fill="url(#slateGrad)" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="52" letter-spacing="-1">
+                <text x="135" y="47">O</text>
+                <text x="176" y="47">O</text>
+                <text x="217" y="47">F</text>
+                <text x="247" y="47">!</text>
+              </g>
+
+              <!-- Subtitle rule + Proud Owner Of Figure -->
+              <line x1="16" y1="59" x2="72" y2="59" stroke="#6a86a4" stroke-width="1.1" opacity="0.7" />
+              <text x="140" y="62.5" text-anchor="middle" fill="#3a516a" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.6">
+                PROUD OWNER OF FIGURE
+              </text>
+              <line x1="208" y1="59" x2="264" y2="59" stroke="#6a86a4" stroke-width="1.1" opacity="0.7" />
+
+              <!-- Four-point star below -->
+              <path d="M140 66 L142.2 71.2 L147.5 73.5 L142.2 75.8 L140 81 L137.8 75.8 L132.5 73.5 L137.8 71.2 Z" fill="#577492" transform="translate(0,-4) scale(1,0.75) translate(0,22)" />
+            </svg>
+
+            <!-- Custom Uploaded Logo Image (hidden unless user uploads custom logo) -->
+            <img id="proof-custom-logo-img" src="" alt="Custom PrOOF! Logo" class="hidden h-11 sm:h-12 w-auto object-contain select-none" />
+          </div>
+        </button>
+
+        <!-- Custom Logo Upload / Reset Controls -->
+        <div class="hidden sm:flex flex-col gap-1">
+          <div class="flex items-center gap-1.5">
+            <label for="logo-upload-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+              <span data-lucide="image-plus" class="w-3.5 h-3.5 text-slatebrand-700 dark:text-slatebrand-300"></span>
+              <span>Ganti Logo</span>
+            </label>
+            <input id="logo-upload-input" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+            <button id="reset-custom-logo-btn" type="button" onclick="resetCustomLogo()" class="hidden px-2 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="Kembalikan ke logo bawaan">
+              Reset Logo
+            </button>
+          </div>
+          <span class="text-[10px] text-slate-400 dark:text-slate-500 leading-tight">Offline vault • Tersimpan lokal</span>
+        </div>
+      </div>
+
+      <!-- Utility Actions: Backup, Restore, Reset, Theme -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Mobile logo upload trigger -->
+        <label for="logo-upload-input" class="sm:hidden cursor-pointer inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700" title="Ganti Logo">
+          <span data-lucide="image-plus" class="w-4 h-4"></span>
+        </label>
+
+        <button type="button" onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition">
+          <span data-lucide="download" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></span>
+          <span class="hidden md:inline">Backup</span>
+        </button>
+
+        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition">
+          <span data-lucide="upload" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></span>
+          <span class="hidden md:inline">Restore</span>
+          <input type="file" id="restore-file-input" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+        </label>
+
+        <button type="button" onclick="openResetDataModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition" title="Kosongkan semua data koleksi">
+          <span data-lucide="trash-2" class="w-3.5 h-3.5"></span>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+
+        <button type="button" onclick="toggleTheme()" class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition" title="Ganti Light / Dark Mode" aria-label="Ganti Light / Dark Mode">
+          <span id="theme-icon-slot" data-lucide="moon" class="w-4 h-4"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Portfolio Valuation Card (Owned Items) -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slatebrand-100 dark:bg-slatebrand-900 text-slatebrand-700 dark:text-slatebrand-300">
+              <span data-lucide="wallet" class="w-4 h-4"></span>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+              Portofolio Valuasi Koleksi (Owned)
+            </h2>
+          </div>
+          <p id="portfolio-filter-summary" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Menghitung seluruh koleksi berstatus Owned
+          </p>
+        </div>
+
+        <!-- Independent Portfolio Filters: Main Category & Sub-Category -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="flex flex-col">
+            <label for="portfolio-cat-filter" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              Kategori Portofolio
+            </label>
+            <select id="portfolio-cat-filter" onchange="onPortfolioCategoryChange()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+              <option value="All">Semua Kategori</option>
+              <option value="Figure">Figure</option>
+              <option value="Anime Merch">Anime Merch</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="portfolio-subcat-filter" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              Sub-Kategori / Lini
+            </label>
+            <select id="portfolio-subcat-filter" onchange="updatePortfolioAndStats()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slatebrand-500 min-w-[170px]">
+              <option value="All">Semua Lini</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Metric Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mt-4">
+        <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Total Modal Beli</span>
+            <span id="portfolio-item-count" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200">0 item</span>
+          </div>
+          <div id="portfolio-total-cost" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white mt-1.5">Rp 0</div>
+          <p id="portfolio-est-note" class="text-[11px] text-slate-400 mt-1">Termasuk rata-rata kisaran bila harga pasti kosong</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Total Harga Market</span>
+            <span data-lucide="trending-up" class="w-4 h-4 text-sky-600 dark:text-sky-400"></span>
+          </div>
+          <div id="portfolio-total-market" class="font-display font-extrabold text-xl sm:text-2xl text-sky-700 dark:text-sky-400 mt-1.5">Rp 0</div>
+          <p class="text-[11px] text-slate-400 mt-1">Estimasi nilai pasar saat ini</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Total Worth Value</span>
+            <span data-lucide="shield-check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></span>
+          </div>
+          <div id="portfolio-total-worth" class="font-display font-extrabold text-xl sm:text-2xl text-indigo-700 dark:text-indigo-400 mt-1.5">Rp 0</div>
+          <p class="text-[11px] text-slate-400 mt-1">Valuasi wajar / worth pribadi</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Selisih (Market vs Modal)</span>
+            <span id="portfolio-gain-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">0.0%</span>
+          </div>
+          <div id="portfolio-net-diff" class="font-display font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 mt-1.5">Rp 0</div>
+          <p class="text-[11px] text-slate-400 mt-1">Unrealized gain / loss koleksi aktif</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sold / GA Summary Banner (Visible when active tab is Sold) -->
+    <section id="sold-summary-banner" class="hidden rounded-2xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/35 p-4 sm:p-5 animate-fade-up">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-200/80 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+            <span data-lucide="archive" class="w-5 h-5"></span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-sm sm:text-base text-amber-950 dark:text-amber-200">
+              Arsip Pelepasan Koleksi (Sold / Giveaway / Trade)
+            </h3>
+            <p id="sold-archive-desc" class="text-xs text-amber-800/85 dark:text-amber-300/80 mt-0.5">
+              0 item tercatat dilepas dengan riwayat pembeli/penerima.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div>
+            <div class="text-[11px] font-medium text-amber-800/80 dark:text-amber-300/80">Total Diterima / Terjual</div>
+            <div id="sold-total-proceeds" class="font-display font-extrabold text-base sm:text-lg text-amber-950 dark:text-amber-100">Rp 0</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-medium text-amber-800/80 dark:text-amber-300/80">Realized Gain / Loss</div>
+            <div id="sold-realized-pnl" class="font-display font-extrabold text-base sm:text-lg text-emerald-700 dark:text-emerald-400">Rp 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Tabs, Search, Filters & Add Button -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Status Tabs -->
+        <div id="status-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button type="button" data-tab="All" onclick="setActiveTab('All')" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Semua (<span id="count-all">0</span>)
+          </button>
+          <button type="button" data-tab="Owned" onclick="setActiveTab('Owned')" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Owned (<span id="count-owned">0</span>)
+          </button>
+          <button type="button" data-tab="Ordered" onclick="setActiveTab('Ordered')" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Ordered / PO (<span id="count-ordered">0</span>)
+          </button>
+          <button type="button" data-tab="Wished" onclick="setActiveTab('Wished')" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Wished (<span id="count-wished">0</span>)
+          </button>
+          <button type="button" data-tab="Sold" onclick="setActiveTab('Sold')" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Sold / GA (<span id="count-sold">0</span>)
+          </button>
+        </div>
+
+        <!-- Primary CTA -->
+        <button type="button" onclick="openAddItemModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slatebrand-700 hover:bg-slatebrand-800 dark:bg-slatebrand-500 dark:hover:bg-slatebrand-700 text-white shadow-sm transition shrink-0">
+          <span data-lucide="plus" class="w-4 h-4"></span>
+          <span>Tambah Koleksi</span>
+        </button>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-5 relative">
+          <span data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></span>
+          <input id="search-input" type="text" oninput="renderList()" placeholder="Cari karakter, seri, maker, toko, atau pembeli..." class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+        </div>
+
+        <div class="lg:col-span-2">
+          <select id="filter-category" onchange="onCatalogCategoryFilterChange()" aria-label="Filter Kategori Utama" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+            <option value="All">Semua Kategori</option>
+            <option value="Figure">Figure</option>
+            <option value="Anime Merch">Anime Merch</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <select id="filter-subcat" onchange="renderList()" aria-label="Filter Sub-Kategori" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+            <option value="All">Semua Sub-Kategori</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <select id="sort-by" onchange="renderList()" aria-label="Urutkan Daftar" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+            <option value="newest">Terbaru Ditambah</option>
+            <option value="name_asc">Nama (A → Z)</option>
+            <option value="cost_desc">Modal Tertinggi</option>
+            <option value="market_desc">Market Tertinggi</option>
+            <option value="worth_desc">Worth Tertinggi</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact List View Container -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <!-- Desktop Column Header -->
+      <div class="hidden md:grid md:grid-cols-12 gap-3 px-5 py-3 bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div class="col-span-4">Item &amp; Seri</div>
+        <div class="col-span-2">Lini &amp; Kondisi</div>
+        <div class="col-span-2 text-right">Modal / Est.</div>
+        <div class="col-span-2 text-right">Market / Worth</div>
+        <div class="col-span-2 text-right">Status</div>
+      </div>
+
+      <!-- List Rows -->
+      <div id="catalog-list" class="divide-y divide-slate-100 dark:divide-slate-800/90"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-14 px-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
+          <span data-lucide="package-open" class="w-7 h-7"></span>
+        </div>
+        <h3 class="font-display font-bold text-base text-slate-800 dark:text-slate-100">Belum ada koleksi yang cocok</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+          Coba ubah filter kategori/tab atau tambahkan figure &amp; anime merch baru ke dalam vault PrOOF! kamu.
+        </p>
+        <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
+          <button type="button" onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slatebrand-700 hover:bg-slatebrand-800 text-white transition">
+            <span data-lucide="plus" class="w-4 h-4"></span>
+            <span>Tambah Koleksi</span>
+          </button>
+          <button type="button" onclick="resetFiltersAndGo('All')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400 px-4">
+    <strong>PrOOF!</strong> (Proud Owner Of Figure) • Katalog Figure &amp; Anime Merch Offline • Data tersimpan lokal di browser.
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADD / EDIT ITEM MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/65 backdrop-blur-xs overflow-y-auto" onclick="handleBackdropClick(event, 'item-modal')">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="item-modal-title" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+          Tambah Koleksi Baru
+        </h3>
+        <button type="button" onclick="closeModal('item-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span data-lucide="x" class="w-5 h-5"></span>
+        </button>
+      </div>
+
+      <form id="item-form" onsubmit="handleItemFormSubmit(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="edit-item-id" />
+
+        <!-- Character / Item Name & Series -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="input-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Nama Karakter / Item <span class="text-rose-500">*</span>
+            </label>
+            <input id="input-name" type="text" required placeholder="Contoh: Nanashi Mumei #2216" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+          <div>
+            <label for="input-series" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Seri / Anime / Game <span class="text-rose-500">*</span>
+            </label>
+            <input id="input-series" type="text" required placeholder="Contoh: Hololive English" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+        </div>
+
+        <!-- Main Category & Dynamic Sub-Category (+ Baru) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="input-category" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Kategori Utama <span class="text-rose-500">*</span>
+            </label>
+            <select id="input-category" onchange="populateFormSubcategories()" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+              <option value="Figure">Figure</option>
+              <option value="Anime Merch">Anime Merch</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="input-subcat" class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Sub-Kategori / Lini <span class="text-rose-500">*</span>
+              </label>
+              <button type="button" onclick="toggleNewSubcatRow()" class="inline-flex items-center gap-1 text-[11px] font-bold text-slatebrand-700 dark:text-slatebrand-300 hover:underline">
+                <span data-lucide="plus-circle" class="w-3.5 h-3.5"></span>
+                <span>+ Baru</span>
+              </button>
+            </div>
+            <select id="input-subcat" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500"></select>
+
+            <!-- Inline Add Custom Sub-Category Box -->
+            <div id="new-subcat-row" class="hidden mt-2 flex items-center gap-1.5">
+              <input id="new-subcat-name" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSubcategory();}" placeholder="Nama lini baru (mis. Pop Up Parade)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-950 border border-slatebrand-300 dark:border-slatebrand-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+              <button type="button" onclick="addCustomSubcategory()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slatebrand-700 hover:bg-slatebrand-800 text-white shrink-0">
+                Simpan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maker, Status & Condition -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="input-maker" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Maker / Pabrikan
+            </label>
+            <input id="input-maker" type="text" placeholder="Good Smile / Alter / Cospa" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+
+          <div>
+            <label for="input-status" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Status Koleksi <span class="text-rose-500">*</span>
+            </label>
+            <select id="input-status" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+              <option value="Owned">Owned</option>
+              <option value="Ordered">Ordered (PO)</option>
+              <option value="Wished">Wished</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-condition" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Kondisi
+            </label>
+            <select id="input-condition" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+              <option value="MISB">MISB</option>
+              <option value="BIB">BIB</option>
+              <option value="Loose">Loose</option>
+              <option value="New">New</option>
+              <option value="Used">Used</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Multi-Price Section -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slatebrand-700 dark:text-slatebrand-300">
+              Multi-Harga &amp; Estimasi Rata-Rata (IDR / Rp)
+            </span>
+            <span id="avg-range-preview" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              Est. Rata-Rata: Rp 0
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="input-price" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Harga Beli Aktual (Opsional)
+              </label>
+              <input id="input-price" type="number" min="0" step="1000" oninput="refreshAveragePreview()" placeholder="Kosongkan jika lupa" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+            </div>
+
+            <div>
+              <label for="input-buy-min" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Kisaran Beli Min
+              </label>
+              <input id="input-buy-min" type="number" min="0" step="1000" oninput="refreshAveragePreview()" placeholder="Contoh: 500000" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+            </div>
+
+            <div>
+              <label for="input-buy-max" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Kisaran Beli Max
+              </label>
+              <input id="input-buy-max" type="number" min="0" step="1000" oninput="refreshAveragePreview()" placeholder="Contoh: 700000" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="input-market" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Harga Market Saat Ini
+              </label>
+              <input id="input-market" type="number" min="0" step="1000" placeholder="Estimasi harga pasar" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+            </div>
+
+            <div>
+              <label for="input-worth" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Worth Value (Nilai Wajar)
+              </label>
+              <input id="input-worth" type="number" min="0" step="1000" placeholder="Default / worth koleksi" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop, Date & External Image URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="input-shop" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Toko / Sumber Pembelian
+            </label>
+            <input id="input-shop" type="text" placeholder="Contoh: Kyou.id / AmiAmi / Mercari" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+
+          <div>
+            <label for="input-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Tanggal Beli / Est. Rilis
+            </label>
+            <input id="input-date" type="text" placeholder="Contoh: 2026-08-15 atau Q4 2026" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-image-url" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            URL Gambar Eksternal (Opsional — hemat memori tanpa upload file)
+          </label>
+          <input id="input-image-url" type="url" placeholder="https://... (kosongkan untuk kartu visual otomatis saat diklik)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+        </div>
+
+        <div>
+          <label for="input-notes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Catatan Kondisi &amp; Kelengkapan
+          </label>
+          <textarea id="input-notes" rows="2" placeholder="Contoh: Part lengkap, box sedikit penyok di sudut..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('item-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-slatebrand-700 hover:bg-slatebrand-800 dark:bg-slatebrand-500 dark:hover:bg-slatebrand-700 text-white shadow-sm">
+            Simpan Koleksi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DETAIL PREVIEW MODAL (VISUAL CARD + MULTI-PRICE + ACTIONS)    -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/65 backdrop-blur-xs overflow-y-auto" onclick="handleBackdropClick(event, 'detail-modal')">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div id="detail-badges" class="flex items-center gap-1.5 flex-wrap"></div>
+        <button type="button" onclick="closeModal('detail-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span data-lucide="x" class="w-5 h-5"></span>
+        </button>
+      </div>
+
+      <div class="p-5 max-h-[82vh] overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+          <!-- Visual Preview Card / External URL -->
+          <div class="sm:col-span-5 flex flex-col gap-2.5">
+            <div class="aspect-[4/5] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+              <img id="detail-img" src="" alt="" class="hidden w-full h-full object-cover" />
+              <div id="detail-svg-card" class="w-full h-full flex items-center justify-center"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="detail-mfc-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                <span data-lucide="external-link" class="w-3 h-3"></span>
+                <span>MFC</span>
+              </a>
+              <a id="detail-google-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                <span data-lucide="image" class="w-3 h-3"></span>
+                <span>Google Img</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Info & Pricing -->
+          <div class="sm:col-span-7 space-y-3.5">
+            <div>
+              <p id="detail-series" class="text-xs font-bold uppercase tracking-wider text-slatebrand-700 dark:text-slatebrand-300"></p>
+              <h3 id="detail-name" class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-0.5 leading-snug"></h3>
+              <p id="detail-meta-line" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span id="detail-buy-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">Modal Beli</span>
+                <span id="detail-buy-value" class="font-display font-extrabold text-base text-slate-900 dark:text-white">Rp 0</span>
+              </div>
+              <p id="detail-range-text" class="text-[11px] text-slate-400"></p>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                <div>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Harga Market</span>
+                  <span id="detail-market-value" class="font-display font-bold text-sm text-sky-700 dark:text-sky-400">Rp 0</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Worth Value</span>
+                  <span id="detail-worth-value" class="font-display font-bold text-sm text-indigo-700 dark:text-indigo-400">Rp 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Release Info Block (when Sold / Giveaway / Trade) -->
+            <div id="detail-release-box" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 space-y-1.5 text-xs">
+              <div class="font-bold text-amber-900 dark:text-amber-200 flex items-center justify-between">
+                <span>Riwayat Pelepasan</span>
+                <span id="detail-release-type" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200"></span>
+              </div>
+              <p class="text-amber-900/90 dark:text-amber-200/90">
+                Penerima/Pembeli: <strong id="detail-release-recipient"></strong> • Tanggal: <span id="detail-release-date"></span>
+              </p>
+              <p class="text-amber-900/90 dark:text-amber-200/90">
+                Nilai Diterima: <strong id="detail-release-amount"></strong> • Realized P/L: <strong id="detail-release-pnl"></strong>
+              </p>
+              <p id="detail-release-notes" class="text-amber-800/80 dark:text-amber-300/80 italic"></p>
+            </div>
+
+            <!-- Extra Details -->
+            <div class="text-xs space-y-1">
+              <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-slate-400">Toko / Sumber</span>
+                <span id="detail-shop" class="font-medium text-slate-700 dark:text-slate-200">-</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-slate-400">Tanggal / Rilis</span>
+                <span id="detail-date" class="font-medium text-slate-700 dark:text-slate-200">-</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-[11px] font-semibold text-slate-400 block mb-1">Catatan</span>
+              <p id="detail-notes" class="text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-200/60 dark:border-slate-800 whitespace-pre-line"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button id="detail-delete-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+          <span data-lucide="trash-2" class="w-4 h-4"></span>
+          <span>Hapus</span>
+        </button>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="detail-release-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/60 dark:hover:bg-amber-900 text-amber-900 dark:text-amber-200 transition">
+            <span data-lucide="tag" class="w-4 h-4"></span>
+            <span>Catat Sold / GA</span>
+          </button>
+
+          <button id="detail-edit-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slatebrand-700 hover:bg-slatebrand-800 dark:bg-slatebrand-500 dark:hover:bg-slatebrand-700 text-white transition">
+            <span data-lucide="pencil" class="w-4 h-4"></span>
+            <span>Edit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: RELEASE / ARCHIVE MODAL (SOLD / GIVEAWAY / TRADE)            -->
+  <!-- ===================================================================== -->
+  <div id="release-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/65 backdrop-blur-xs overflow-y-auto" onclick="handleBackdropClick(event, 'release-modal')">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+          Catat Pelepasan (Sold / GA)
+        </h3>
+        <button type="button" onclick="closeModal('release-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span data-lucide="x" class="w-5 h-5"></span>
+        </button>
+      </div>
+
+      <form id="release-form" onsubmit="handleReleaseSubmit(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="release-item-id" />
+
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          <div id="release-item-name" class="font-display font-bold text-sm text-slate-900 dark:text-white"></div>
+          <div id="release-item-cost" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></div>
+        </div>
+
+        <div>
+          <label for="release-type" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Jenis Pelepasan
+          </label>
+          <select id="release-type" onchange="handleReleaseTypeChange()" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500">
+            <option value="Sold">Sold (Dijual)</option>
+            <option value="Giveaway">Giveaway (Diberikan / GA)</option>
+            <option value="Trade">Trade (Tukar)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="release-recipient" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Nama Pembeli / Penerima <span class="text-rose-500">*</span>
+          </label>
+          <input id="release-recipient" type="text" required placeholder="Contoh: @kolektor_id atau Budi (FB)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="release-amount" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Harga Jual / Diterima (Rp)
+            </label>
+            <input id="release-amount" type="number" min="0" step="1000" oninput="refreshReleasePreview()" placeholder="0" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+
+          <div>
+            <label for="release-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Tanggal Lepas
+            </label>
+            <input id="release-date" type="date" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+          </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-600 dark:text-slate-300 font-medium">Estimasi Realized Gain/Loss:</span>
+          <span id="release-pnl-preview" class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Rp 0</span>
+        </div>
+
+        <div>
+          <label for="release-notes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Platform / Catatan Pelepasan
+          </label>
+          <input id="release-notes" type="text" placeholder="Contoh: Tokopedia / COD Semarang / Giveaway event" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slatebrand-500" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('release-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm">
+            Simpan ke Sold / GA
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: RESET DATA CONFIRMATION MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs" onclick="handleBackdropClick(event, 'reset-modal')">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 animate-fade-up">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <span data-lucide="alert-triangle" class="w-5 h-5"></span>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Reset Semua Data Koleksi?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+            Tindakan ini akan menghapus seluruh item koleksi di perangkat ini (menjadi 0 item) agar kamu bisa mulai dari awal. Disarankan klik <strong>Backup</strong> (.json) terlebih dahulu.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetAllData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">
+          Ya, Kosongkan Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. STORAGE KEYS & DEFAULT DATA
+    // =======================================================================
+    const STORAGE_KEYS = {
+      collection: 'proof_collection_v1',
+      subcategories: 'proof_subcategories_v1',
+      theme: 'proof_theme_v1',
+      customLogo: 'proof_custom_logo_v1'
+    };
+
+    const DEFAULT_SUBCATEGORIES = {
+      'Figure': [
+        'Nendoroid',
+        'Figma',
+        'Prize Figure',
+        'Scale Figure',
+        'Other (Cu-Poche, dll.)'
+      ],
+      'Anime Merch': [
+        'Dakimakura',
+        'Pin',
+        'Clear File',
+        'Other Merch'
+      ]
+    };
+
+    const SAMPLE_COLLECTION = [
+      {
+        id: 'sample-1',
+        name: 'Nanashi Mumei #2216',
+        series: 'Hololive English',
+        category: 'Figure',
+        subCategory: 'Nendoroid',
+        maker: 'Good Smile Company',
+        status: 'Owned',
+        condition: 'MISB',
+        hargaBeli: 780000,
+        kisaranMin: 720000,
+        kisaranMax: 840000,
+        hargaMarket: 950000,
+        hargaWorth: 880000,
+        shop: 'Kyou.id',
+        date: '2025-11-18',
+        imageUrl: '',
+        notes: 'Segel utuh, stiker resmi lengkap.',
+        release: null,
+        createdAt: 1763424000000
+      },
+      {
+        id: 'sample-2',
+        name: 'Gourai (Frame Arms Girl)',
+        series: 'Frame Arms Girl',
+        category: 'Figure',
+        subCategory: 'Other (Cu-Poche, dll.)',
+        maker: 'Kotobukiya',
+        status: 'Owned',
+        condition: 'BIB',
+        hargaBeli: null,
+        kisaranMin: 500000,
+        kisaranMax: 680000,
+        hargaMarket: 650000,
+        hargaWorth: 620000,
+        shop: 'Event / Secondhand',
+        date: '2024-09-10',
+        imageUrl: '',
+        notes: 'Lupa harga beli pasti, estimasi otomatis dari kisaran Rp 500rb - Rp 680rb.',
+        release: null,
+        createdAt: 1725926400000
+      },
+      {
+        id: 'sample-3',
+        name: 'Dakimakura Cover Rem (2-Way Tricot)',
+        series: 'Re:Zero kara Hajimeru Isekai Seikatsu',
+        category: 'Anime Merch',
+        subCategory: 'Dakimakura',
+        maker: 'Cospa',
+        status: 'Owned',
+        condition: 'New',
+        hargaBeli: 1200000,
+        kisaranMin: 1100000,
+        kisaranMax: 1350000,
+        hargaMarket: 1450000,
+        hargaWorth: 1300000,
+        shop: 'AmiAmi / Proxy JP',
+        date: '2025-06-04',
+        imageUrl: '',
+        notes: 'Ukuran 160x50cm, kondisi baru tersegel.',
+        release: null,
+        createdAt: 1749024000000
+      },
+      {
+        id: 'sample-4',
+        name: 'Saber Alter Dress Ver.',
+        series: 'Fate/stay night',
+        category: 'Figure',
+        subCategory: 'Scale Figure',
+        maker: 'Alter',
+        status: 'Ordered',
+        condition: 'MISB',
+        hargaBeli: 2850000,
+        kisaranMin: 2700000,
+        kisaranMax: 3000000,
+        hargaMarket: 3200000,
+        hargaWorth: 3000000,
+        shop: 'PO Lokal',
+        date: 'Est. Q1 2027',
+        imageUrl: '',
+        notes: 'DP sudah dibayar, menunggu batch rilis.',
+        release: null,
+        createdAt: 1765000000000
+      },
+      {
+        id: 'sample-5',
+        name: 'Hatsune Miku Clear File Set',
+        series: 'Vocaloid',
+        category: 'Anime Merch',
+        subCategory: 'Clear File',
+        maker: 'Crypton Future Media',
+        status: 'Sold',
+        condition: 'New',
+        hargaBeli: 120000,
+        kisaranMin: 100000,
+        kisaranMax: 140000,
+        hargaMarket: 130000,
+        hargaWorth: 120000,
+        shop: 'Akihabara / JP',
+        date: '2024-03-15',
+        imageUrl: '',
+        notes: 'Set 2 pcs A4.',
+        release: {
+          type: 'Giveaway',
+          recipient: '@teman_wibu',
+          amount: 0,
+          date: '2026-11-02',
+          notes: 'Giveaway ulang tahun komunitas'
+        },
+        createdAt: 1710460800000
+      }
+    ];
+
+    // =======================================================================
+    // 2. APPLICATION STATE
+    // =======================================================================
+    let items = [];
+    let subCategories = cloneSubcats(DEFAULT_SUBCATEGORIES);
+    let activeTab = 'Owned';
+
+    function cloneSubcats(obj) {
+      return {
+        'Figure': Array.isArray(obj?.['Figure']) ? [...obj['Figure']] : [...DEFAULT_SUBCATEGORIES['Figure']],
+        'Anime Merch': Array.isArray(obj?.['Anime Merch']) ? [...obj['Anime Merch']] : [...DEFAULT_SUBCATEGORIES['Anime Merch']]
+      };
+    }
+
+    // =======================================================================
+    // 3. INITIALIZATION & LOCAL STORAGE PERSISTENCE
+    // =======================================================================
+    function initApp() {
+      initTheme();
+      initCustomLogo();
+      loadSubcategories();
+      loadCollection();
+      syncAllSubcategorySelects();
+      updateTabCounts();
+      updatePortfolioAndStats();
+      renderList();
+      renderIcons();
+    }
+
+    function renderIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        } else {
+          applyIconFallback();
+        }
+      } catch (_err) {
+        applyIconFallback();
+      }
+    }
+
+    function applyIconFallback() {
+      const map = {
+        'image-plus': '+',
+        'download': '↓',
+        'upload': '↑',
+        'trash-2': '×',
+        'moon': '☾',
+        'sun': '☀',
+        'wallet': 'Rp',
+        'trending-up': '↗',
+        'shield-check': '✓',
+        'archive': '▣',
+        'plus': '+',
+        'plus-circle': '+',
+        'search': '⌕',
+        'package-open': '□',
+        'x': '✕',
+        'external-link': '↗',
+        'image': 'Img',
+        'tag': 'Tag',
+        'pencil': '✎',
+        'alert-triangle': '!'
+      };
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        const name = el.getAttribute('data-lucide');
+        if (!el.innerHTML.trim()) {
+          el.classList.add('icon-fallback');
+          el.textContent = map[name] || '•';
+        }
+      });
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      const isDark = savedTheme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      updateThemeIcon(isDark);
+    }
+
+    function toggleTheme() {
+      const isDarkNow = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', isDarkNow);
+      localStorage.setItem(STORAGE_KEYS.theme, isDarkNow ? 'dark' : 'light');
+      updateThemeIcon(isDarkNow);
+      renderIcons();
+    }
+
+    function updateThemeIcon(isDark) {
+      const slot = document.getElementById('theme-icon-slot');
+      if (slot) {
+        slot.innerHTML = '';
+        slot.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      }
+    }
+
+    // Custom Logo Upload (compressed to DataURL and saved in localStorage)
+    function initCustomLogo() {
+      const savedLogo = localStorage.getItem(STORAGE_KEYS.customLogo);
+      applyLogoDisplay(savedLogo || '');
+    }
+
+    function applyLogoDisplay(dataUrl) {
+      const svgEl = document.getElementById('proof-svg-logo');
+      const imgEl = document.getElementById('proof-custom-logo-img');
+      const resetBtn = document.getElementById('reset-custom-logo-btn');
+
+      if (dataUrl) {
+        imgEl.src = dataUrl;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        svgEl.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar (JPG, PNG, WebP) untuk logo.', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Compress logo to max width 480px so localStorage stays lightweight
+          const maxW = 480;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          try {
+            localStorage.setItem(STORAGE_KEYS.customLogo, compressedDataUrl);
+            applyLogoDisplay(compressedDataUrl);
+            showToast('Logo PrOOF! berhasil diperbarui dan disimpan offline.');
+          } catch (_e) {
+            showToast('Ukuran gambar logo terlalu besar untuk penyimpanan lokal.', 'error');
+          }
+        };
+        img.onerror = function() {
+          showToast('Gagal membaca file gambar logo.', 'error');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem(STORAGE_KEYS.customLogo);
+      applyLogoDisplay('');
+      showToast('Logo dikembalikan ke emblem PrOOF! bawaan.');
+    }
+
+    function loadSubcategories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.subcategories);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          subCategories = cloneSubcats(parsed);
+        } else {
+          subCategories = cloneSubcats(DEFAULT_SUBCATEGORIES);
+          saveSubcategories();
+        }
+      } catch (_e) {
+        subCategories = cloneSubcats(DEFAULT_SUBCATEGORIES);
+      }
+    }
+
+    function saveSubcategories() {
+      localStorage.setItem(STORAGE_KEYS.subcategories, JSON.stringify(subCategories));
+    }
+
+    function loadCollection() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.collection);
+        if (raw === null) {
+          items = [...SAMPLE_COLLECTION];
+          saveCollection();
+        } else {
+          const parsed = JSON.parse(raw);
+          items = Array.isArray(parsed) ? parsed : [];
+          // Ensure any subCategory present in saved items exists in subCategories list
+          let added = false;
+          items.forEach((it) => {
+            const cat = it.category === 'Anime Merch' ? 'Anime Merch' : 'Figure';
+            if (it.subCategory && !subCategories[cat].includes(it.subCategory)) {
+              subCategories[cat].push(it.subCategory);
+              added = true;
+            }
+          });
+          if (added) saveSubcategories();
+        }
+      } catch (_e) {
+        items = [...SAMPLE_COLLECTION];
+      }
+    }
+
+    function saveCollection() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.collection, JSON.stringify(items));
+      } catch (_e) {
+        showToast('Penyimpanan browser penuh. Coba hapus beberapa item atau backup JSON.', 'error');
+      }
+    }
+
+    // =======================================================================
+    // 4. PRICING & PORTFOLIO CALCULATIONS
+    // =======================================================================
+    function toNonNegNumber(val) {
+      const n = Number(val);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function computeAverageRange(minVal, maxVal) {
+      const min = toNonNegNumber(minVal);
+      const max = toNonNegNumber(maxVal);
+      if (min > 0 && max > 0) return Math.round((min + max) / 2);
+      if (min > 0) return min;
+      if (max > 0) return max;
+      return 0;
+    }
+
+    /**
+     * Returns effective purchase cost for an item:
+     * - If exact hargaBeli is provided (> 0), uses hargaBeli (isEstimated = false)
+     * - Else computes average from kisaranMin & kisaranMax (isEstimated = true if > 0)
+     */
+    function getEffectiveBuyPrice(item) {
+      const exact = toNonNegNumber(item.hargaBeli);
+      if (exact > 0) {
+        return { amount: exact, isEstimated: false };
+      }
+      const avg = computeAverageRange(item.kisaranMin, item.kisaranMax);
+      return { amount: avg, isEstimated: avg > 0 };
+    }
+
+    function formatIDR(amount) {
+      const num = Math.round(Number(amount) || 0);
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function formatSignedIDR(amount) {
+      const num = Math.round(Number(amount) || 0);
+      if (num > 0) return '+' + formatIDR(num);
+      if (num < 0) return '-' + formatIDR(Math.abs(num));
+      return formatIDR(0);
+    }
+
+    // =======================================================================
+    // 5. SUB-CATEGORY SELECT SYNCHRONIZATION & CUSTOM ADDITION
+    // =======================================================================
+    function syncAllSubcategorySelects() {
+      populatePortfolioSubcategories();
+      populateFilterSubcategories();
+      populateFormSubcategories();
+    }
+
+    function onPortfolioCategoryChange() {
+      populatePortfolioSubcategories();
+      updatePortfolioAndStats();
+    }
+
+    function populatePortfolioSubcategories() {
+      const cat = document.getElementById('portfolio-cat-filter').value;
+      const select = document.getElementById('portfolio-subcat-filter');
+      const prevVal = select.value;
+
+      select.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'All';
+      allOpt.textContent = 'Semua Lini';
+      select.appendChild(allOpt);
+
+      const list = getSubcategoriesForFilter(cat);
+      list.forEach((sub) => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        select.appendChild(opt);
+      });
+
+      if (Array.from(select.options).some((o) => o.value === prevVal)) {
+        select.value = prevVal;
+      } else {
+        select.value = 'All';
+      }
+    }
+
+    function onCatalogCategoryFilterChange() {
+      populateFilterSubcategories();
+      renderList();
+    }
+
+    function populateFilterSubcategories() {
+      const cat = document.getElementById('filter-category').value;
+      const select = document.getElementById('filter-subcat');
+      const prevVal = select.value;
+
+      select.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'All';
+      allOpt.textContent = 'Semua Sub-Kategori';
+      select.appendChild(allOpt);
+
+      const list = getSubcategoriesForFilter(cat);
+      list.forEach((sub) => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        select.appendChild(opt);
+      });
+
+      if (Array.from(select.options).some((o) => o.value === prevVal)) {
+        select.value = prevVal;
+      } else {
+        select.value = 'All';
+      }
+    }
+
+    function getSubcategoriesForFilter(cat) {
+      if (cat === 'Figure') return subCategories['Figure'];
+      if (cat === 'Anime Merch') return subCategories['Anime Merch'];
+      // Merge unique items from both categories
+      return Array.from(new Set([...subCategories['Figure'], ...subCategories['Anime Merch']]));
+    }
+
+    function populateFormSubcategories(selectedValue = '') {
+      const cat = document.getElementById('input-category').value;
+      const select = document.getElementById('input-subcat');
+      const list = subCategories[cat] || subCategories['Figure'];
+
+      select.innerHTML = '';
+      list.forEach((sub) => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        select.appendChild(opt);
+      });
+
+      if (selectedValue && list.includes(selectedValue)) {
+        select.value = selectedValue;
+      }
+    }
+
+    function toggleNewSubcatRow() {
+      const row = document.getElementById('new-subcat-row');
+      const input = document.getElementById('new-subcat-name');
+      const isHidden = row.classList.contains('hidden');
+      row.classList.toggle('hidden', !isHidden);
+      if (isHidden) {
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function addCustomSubcategory() {
+      const cat = document.getElementById('input-category').value;
+      const input = document.getElementById('new-subcat-name');
+      const rawName = (input.value || '').trim();
+
+      if (!rawName) {
+        showToast('Masukkan nama sub-kategori / lini baru terlebih dahulu.', 'error');
+        input.focus();
+        return;
+      }
+
+      const existing = subCategories[cat].find((s) => s.toLowerCase() === rawName.toLowerCase());
+      if (existing) {
+        populateFormSubcategories(existing);
+        document.getElementById('new-subcat-row').classList.add('hidden');
+        showToast(`Lini "${existing}" sudah tersedia dan dipilih.`);
+        return;
+      }
+
+      subCategories[cat].push(rawName);
+      saveSubcategories();
+      syncAllSubcategorySelects();
+      populateFormSubcategories(rawName);
+      document.getElementById('new-subcat-row').classList.add('hidden');
+      showToast(`Sub-kategori "${rawName}" ditambahkan ke ${cat}.`);
+    }
+
+    // =======================================================================
+    // 6. DASHBOARD COUNTERS, PORTFOLIO & SOLD BANNER
+    // =======================================================================
+    function updateTabCounts() {
+      const counts = {
+        All: items.length,
+        Owned: items.filter((i) => i.status === 'Owned').length,
+        Ordered: items.filter((i) => i.status === 'Ordered').length,
+        Wished: items.filter((i) => i.status === 'Wished').length,
+        Sold: items.filter((i) => i.status === 'Sold').length
+      };
+
+      document.getElementById('count-all').textContent = counts.All;
+      document.getElementById('count-owned').textContent = counts.Owned;
+      document.getElementById('count-ordered').textContent = counts.Ordered;
+      document.getElementById('count-wished').textContent = counts.Wished;
+      document.getElementById('count-sold').textContent = counts.Sold;
+
+      document.querySelectorAll('.status-tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === activeTab;
+        btn.className = isSelected
+          ? 'status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slatebrand-700 dark:bg-slatebrand-500 text-white shadow-xs'
+          : 'status-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+    }
+
+    function updatePortfolioAndStats() {
+      const catFilter = document.getElementById('portfolio-cat-filter').value;
+      const subFilter = document.getElementById('portfolio-subcat-filter').value;
+
+      const ownedFiltered = items.filter((item) => {
+        if (item.status !== 'Owned') return false;
+        if (catFilter !== 'All' && item.category !== catFilter) return false;
+        if (subFilter !== 'All' && item.subCategory !== subFilter) return false;
+        return true;
+      });
+
+      let totalCost = 0;
+      let totalMarket = 0;
+      let totalWorth = 0;
+      let estItemsCount = 0;
+
+      ownedFiltered.forEach((item) => {
+        const buy = getEffectiveBuyPrice(item);
+        if (buy.isEstimated) estItemsCount += 1;
+        totalCost += buy.amount;
+        totalMarket += toNonNegNumber(item.hargaMarket);
+        totalWorth += toNonNegNumber(item.hargaWorth);
+      });
+
+      const diff = totalMarket - totalCost;
+      const pct = totalCost > 0 ? ((diff / totalCost) * 100).toFixed(1) : '0.0';
+
+      const scopeParts = [];
+      scopeParts.push(catFilter === 'All' ? 'Semua Kategori' : catFilter);
+      if (subFilter !== 'All') scopeParts.push(subFilter);
+      document.getElementById('portfolio-filter-summary').textContent =
+        `Menghitung status Owned • Filter: ${scopeParts.join(' → ')}`;
+
+      document.getElementById('portfolio-item-count').textContent = `${ownedFiltered.length} item`;
+      document.getElementById('portfolio-total-cost').textContent = formatIDR(totalCost);
+      document.getElementById('portfolio-total-market').textContent = formatIDR(totalMarket);
+      document.getElementById('portfolio-total-worth').textContent = formatIDR(totalWorth);
+
+      document.getElementById('portfolio-est-note').textContent = estItemsCount > 0
+        ? `${estItemsCount} item memakai estimasi rata-rata kisaran beli`
+        : 'Seluruh item memakai harga beli aktual';
+
+      const diffEl = document.getElementById('portfolio-net-diff');
+      const badgeEl = document.getElementById('portfolio-gain-badge');
+      diffEl.textContent = formatSignedIDR(diff);
+      badgeEl.textContent = `${Number(pct) > 0 ? '+' : ''}${pct}%`;
+
+      if (diff > 0) {
+        diffEl.className = 'font-display font-extrabold text-xl sm:text-2xl text-emerald-700 dark:text-emerald-400 mt-1.5';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+      } else if (diff < 0) {
+        diffEl.className = 'font-display font-extrabold text-xl sm:text-2xl text-rose-700 dark:text-rose-400 mt-1.5';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+      } else {
+        diffEl.className = 'font-display font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 mt-1.5';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+      }
+
+      updateSoldBanner();
+    }
+
+    function updateSoldBanner() {
+      const banner = document.getElementById('sold-summary-banner');
+      const soldItems = items.filter((i) => i.status === 'Sold');
+      banner.classList.toggle('hidden', activeTab !== 'Sold');
+
+      let totalProceeds = 0;
+      let totalRealizedPnl = 0;
+
+      soldItems.forEach((item) => {
+        const rel = item.release || {};
+        const amount = rel.type === 'Giveaway' ? 0 : toNonNegNumber(rel.amount);
+        const buyCost = getEffectiveBuyPrice(item).amount;
+        totalProceeds += amount;
+        totalRealizedPnl += (amount - buyCost);
+      });
+
+      document.getElementById('sold-archive-desc').textContent =
+        `${soldItems.length} item tercatat dilepas (Sold / Giveaway / Trade) beserta histori penerima/pembeli.`;
+      document.getElementById('sold-total-proceeds').textContent = formatIDR(totalProceeds);
+
+      const pnlEl = document.getElementById('sold-realized-pnl');
+      pnlEl.textContent = formatSignedIDR(totalRealizedPnl);
+      pnlEl.className = totalRealizedPnl >= 0
+        ? 'font-display font-extrabold text-base sm:text-lg text-emerald-700 dark:text-emerald-400'
+        : 'font-display font-extrabold text-base sm:text-lg text-rose-700 dark:text-rose-400';
+    }
+
+    // =======================================================================
+    // 7. TAB, SEARCH, FILTER & COMPACT LIST RENDERING
+    // =======================================================================
+    function setActiveTab(tabName) {
+      activeTab = tabName;
+      updateTabCounts();
+      updateSoldBanner();
+      renderList();
+    }
+
+    function resetFiltersAndGo(tabName = 'Owned') {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-category').value = 'All';
+      populateFilterSubcategories();
+      document.getElementById('filter-subcat').value = 'All';
+      document.getElementById('sort-by').value = 'newest';
+      setActiveTab(tabName);
+    }
+
+    function renderList() {
+      const listEl = document.getElementById('catalog-list');
+      const emptyEl = document.getElementById('empty-state');
+
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const sub = document.getElementById('filter-subcat').value;
+      const sortBy = document.getElementById('sort-by').value;
+
+      let filtered = items.filter((item) => {
+        if (activeTab !== 'All' && item.status !== activeTab) return false;
+        if (cat !== 'All' && item.category !== cat) return false;
+        if (sub !== 'All' && item.subCategory !== sub) return false;
+
+        if (q) {
+          const haystack = [
+            item.name,
+            item.series,
+            item.maker,
+            item.subCategory,
+            item.shop,
+            item.notes,
+            item.release?.recipient,
+            item.release?.type
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'name_asc') return (a.name || '').localeCompare(b.name || '', 'id');
+        if (sortBy === 'cost_desc') return getEffectiveBuyPrice(b).amount - getEffectiveBuyPrice(a).amount;
+        if (sortBy === 'market_desc') return toNonNegNumber(b.hargaMarket) - toNonNegNumber(a.hargaMarket);
+        if (sortBy === 'worth_desc') return toNonNegNumber(b.hargaWorth) - toNonNegNumber(a.hargaWorth);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        renderIcons();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map((item) => buildListRowHTML(item)).join('');
+      renderIcons();
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Owned':
+          return 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70';
+        case 'Ordered':
+          return 'bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/70';
+        case 'Wished':
+          return 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70';
+        case 'Sold':
+          return 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70';
+        default:
+          return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+      }
+    }
+
+    function buildListRowHTML(item) {
+      const buy = getEffectiveBuyPrice(item);
+      const market = toNonNegNumber(item.hargaMarket);
+      const worth = toNonNegNumber(item.hargaWorth);
+      const statusClass = getStatusBadgeClass(item.status);
+      const statusLabel = item.status === 'Ordered'
+        ? 'Ordered / PO'
+        : item.status === 'Sold'
+          ? (item.release?.type ? `Sold • ${item.release.type}` : 'Sold / GA')
+          : item.status;
+
+      const releaseNoteLine = item.status === 'Sold' && item.release
+        ? `<div class="text-[11px] text-amber-700 dark:text-amber-300 mt-0.5 truncate">→ ${escapeHTML(item.release.type || 'Sold')} ke <strong>${escapeHTML(item.release.recipient || '-')}</strong> (${formatIDR(item.release.type === 'Giveaway' ? 0 : item.release.amount)})</div>`
+        : '';
+
+      return `
+        <div onclick="openDetailModal('${escapeHTML(item.id)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetailModal('${escapeHTML(item.id)}');}" class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 px-4 sm:px-5 py-3.5 hover:bg-slatebrand-50/70 dark:hover:bg-slate-800/50 cursor-pointer transition items-center">
+          <!-- Col 1-4: Name & Series -->
+          <div class="md:col-span-4 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(item.name)}</span>
+              ${item.imageUrl ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slatebrand-100 dark:bg-slatebrand-900 text-slatebrand-700 dark:text-slatebrand-300 shrink-0">IMG</span>' : ''}
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+              ${escapeHTML(item.series)}${item.maker ? ` • <span class="text-slate-600 dark:text-slate-300">${escapeHTML(item.maker)}</span>` : ''}
+            </div>
+            ${releaseNoteLine}
+          </div>
+
+          <!-- Col 5-6: Sub-category & Condition -->
+          <div class="md:col-span-2 flex items-center md:flex-col md:items-start gap-1.5 flex-wrap">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">
+              ${escapeHTML(item.subCategory || item.category)}
+            </span>
+            <span class="text-[11px] font-medium text-slate-400">
+              ${escapeHTML(item.category)} • ${escapeHTML(item.condition || '-')}
+            </span>
+          </div>
+
+          <!-- Col 7-8: Purchase / Estimated Average -->
+          <div class="md:col-span-2 md:text-right flex items-center justify-between md:block">
+            <span class="md:hidden text-[11px] text-slate-400">Modal / Est:</span>
+            <div>
+              <div class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
+                ${buy.amount > 0 ? formatIDR(buy.amount) : '<span class="text-slate-400 font-normal">-</span>'}
+              </div>
+              ${buy.isEstimated ? '<span class="inline-block text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/70 px-1.5 py-0.2 rounded">Est. Rata-Rata</span>' : ''}
+            </div>
+          </div>
+
+          <!-- Col 9-10: Market & Worth -->
+          <div class="md:col-span-2 md:text-right flex items-center justify-between md:block">
+            <span class="md:hidden text-[11px] text-slate-400">Market / Worth:</span>
+            <div class="text-right md:text-right">
+              <div class="text-xs font-bold text-sky-700 dark:text-sky-400">
+                M: ${market > 0 ? formatIDR(market) : '-'}
+              </div>
+              <div class="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400">
+                W: ${worth > 0 ? formatIDR(worth) : '-'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 11-12: Status -->
+          <div class="md:col-span-2 flex items-center justify-between md:justify-end pt-1 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800/70">
+            <span class="md:hidden text-[11px] text-slate-400">Status</span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${statusClass}">
+              ${escapeHTML(statusLabel)}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // 8. ADD / EDIT ITEM MODAL & FORM SUBMISSION
+    // =======================================================================
+    function openAddItemModal() {
+      document.getElementById('edit-item-id').value = '';
+      document.getElementById('item-modal-title').textContent = 'Tambah Koleksi Baru';
+      document.getElementById('item-form').reset();
+      document.getElementById('new-subcat-row').classList.add('hidden');
+
+      // Default category & status based on active tab
+      document.getElementById('input-category').value = 'Figure';
+      populateFormSubcategories();
+      document.getElementById('input-status').value =
+        ['Owned', 'Ordered', 'Wished'].includes(activeTab) ? activeTab : 'Owned';
+      document.getElementById('input-condition').value = 'MISB';
+
+      refreshAveragePreview();
+      openModal('item-modal');
+      setTimeout(() => document.getElementById('input-name').focus(), 60);
+    }
+
+    function openEditItemModal(itemId) {
+      const item = items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      closeModal('detail-modal');
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('item-modal-title').textContent = 'Edit Koleksi';
+      document.getElementById('new-subcat-row').classList.add('hidden');
+
+      document.getElementById('input-name').value = item.name || '';
+      document.getElementById('input-series').value = item.series || '';
+      document.getElementById('input-category').value = item.category === 'Anime Merch' ? 'Anime Merch' : 'Figure';
+      populateFormSubcategories(item.subCategory || '');
+
+      document.getElementById('input-maker').value = item.maker || '';
+      document.getElementById('input-status').value = item.status === 'Sold' ? 'Owned' : (item.status || 'Owned');
+      document.getElementById('input-condition').value = item.condition || 'MISB';
+
+      document.getElementById('input-price').value = item.hargaBeli ? item.hargaBeli : '';
+      document.getElementById('input-buy-min').value = item.kisaranMin ? item.kisaranMin : '';
+      document.getElementById('input-buy-max').value = item.kisaranMax ? item.kisaranMax : '';
+      document.getElementById('input-market').value = item.hargaMarket ? item.hargaMarket : '';
+      document.getElementById('input-worth').value = item.hargaWorth ? item.hargaWorth : '';
+
+      document.getElementById('input-shop').value = item.shop || '';
+      document.getElementById('input-date').value = item.date || '';
+      document.getElementById('input-image-url').value = item.imageUrl || '';
+      document.getElementById('input-notes').value = item.notes || '';
+
+      refreshAveragePreview();
+      openModal('item-modal');
+    }
+
+    function refreshAveragePreview() {
+      const exact = toNonNegNumber(document.getElementById('input-price').value);
+      const min = toNonNegNumber(document.getElementById('input-buy-min').value);
+      const max = toNonNegNumber(document.getElementById('input-buy-max').value);
+      const avg = computeAverageRange(min, max);
+      const previewEl = document.getElementById('avg-range-preview');
+
+      if (exact > 0) {
+        previewEl.textContent = `Modal Aktual: ${formatIDR(exact)} (Est. Kisaran: ${formatIDR(avg)})`;
+      } else {
+        previewEl.textContent = `Est. Rata-Rata: ${formatIDR(avg)}`;
+      }
+    }
+
+    function handleItemFormSubmit(event) {
+      event.preventDefault();
+
+      const editId = document.getElementById('edit-item-id').value;
+      const name = (document.getElementById('input-name').value || '').trim();
+      const series = (document.getElementById('input-series').value || '').trim();
+      const category = document.getElementById('input-category').value;
+      const subCategory = document.getElementById('input-subcat').value;
+      const maker = (document.getElementById('input-maker').value || '').trim();
+      const status = document.getElementById('input-status').value;
+      const condition = document.getElementById('input-condition').value;
+
+      const rawPrice = document.getElementById('input-price').value;
+      const hargaBeli = rawPrice === '' ? null : toNonNegNumber(rawPrice);
+      const kisaranMin = toNonNegNumber(document.getElementById('input-buy-min').value);
+      const kisaranMax = toNonNegNumber(document.getElementById('input-buy-max').value);
+      const hargaMarket = toNonNegNumber(document.getElementById('input-market').value);
+      const hargaWorth = toNonNegNumber(document.getElementById('input-worth').value);
+
+      const shop = (document.getElementById('input-shop').value || '').trim();
+      const date = (document.getElementById('input-date').value || '').trim();
+      const imageUrl = (document.getElementById('input-image-url').value || '').trim();
+      const notes = (document.getElementById('input-notes').value || '').trim();
+
+      if (!name || !series) {
+        showToast('Nama karakter/item dan seri wajib diisi.', 'error');
+        return;
+      }
+
+      if (subCategory && !subCategories[category].includes(subCategory)) {
+        subCategories[category].push(subCategory);
+        saveSubcategories();
+        syncAllSubcategorySelects();
+      }
+
+      if (editId) {
+        const idx = items.findIndex((i) => i.id === editId);
+        if (idx !== -1) {
+          const prevItem = items[idx];
+          items[idx] = {
+            ...prevItem,
+            name,
+            series,
+            category,
+            subCategory,
+            maker,
+            status,
+            condition,
+            hargaBeli,
+            kisaranMin,
+            kisaranMax,
+            hargaMarket,
+            hargaWorth,
+            shop,
+            date,
+            imageUrl,
+            notes,
+            release: status === 'Sold' ? prevItem.release : null
+          };
+          showToast('Koleksi berhasil diperbarui.');
+        }
+      } else {
+        const newItem = {
+          id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name,
+          series,
+          category,
+          subCategory,
+          maker,
+          status,
+          condition,
+          hargaBeli,
+          kisaranMin,
+          kisaranMax,
+          hargaMarket,
+          hargaWorth,
+          shop,
+          date,
+          imageUrl,
+          notes,
+          release: null,
+          createdAt: Date.now()
+        };
+        items.unshift(newItem);
+        activeTab = status;
+        showToast('Koleksi baru ditambahkan ke PrOOF!');
+      }
+
+      saveCollection();
+      updateTabCounts();
+      updatePortfolioAndStats();
+      renderList();
+      closeModal('item-modal');
+    }
+
+    // =======================================================================
+    // 9. DETAIL MODAL & VISUAL CARD
+    // =======================================================================
+    function openDetailModal(itemId) {
+      const item = items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const buy = getEffectiveBuyPrice(item);
+      const market = toNonNegNumber(item.hargaMarket);
+      const worth = toNonNegNumber(item.hargaWorth);
+
+      // Badges
+      const badgesEl = document.getElementById('detail-badges');
+      badgesEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClass(item.status)}">${escapeHTML(item.status)}</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${escapeHTML(item.category)}</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slatebrand-100 dark:bg-slatebrand-900 text-slatebrand-700 dark:text-slatebrand-300">${escapeHTML(item.subCategory || '-')}</span>
+        <span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHTML(item.condition || '-')}</span>
+      `;
+
+      // External Search Links
+      const queryStr = encodeURIComponent(`${item.name} ${item.series} ${item.maker || ''}`.trim());
+      document.getElementById('detail-mfc-link').href = `https://myfigurecollection.net/browse.v4.php?keywords=${queryStr}`;
+      document.getElementById('detail-google-link').href = `https://www.google.com/search?tbm=isch&q=${queryStr}`;
+
+      // Visual Card or External Image URL
+      const imgEl = document.getElementById('detail-img');
+      const svgCardEl = document.getElementById('detail-svg-card');
+      svgCardEl.innerHTML = buildItemVisualCardSVG(item);
+
+      if (item.imageUrl) {
+        imgEl.src = item.imageUrl;
+        imgEl.alt = item.name;
+        imgEl.classList.remove('hidden');
+        svgCardEl.classList.add('hidden');
+        imgEl.onerror = function() {
+          imgEl.classList.add('hidden');
+          svgCardEl.classList.remove('hidden');
+        };
+      } else {
+        imgEl.classList.add('hidden');
+        svgCardEl.classList.remove('hidden');
+      }
+
+      // Text info
+      document.getElementById('detail-series').textContent = item.series || '-';
+      document.getElementById('detail-name').textContent = item.name || '-';
+      document.getElementById('detail-meta-line').textContent =
+        `${item.category} • ${item.subCategory || '-'}${item.maker ? ` • ${item.maker}` : ''}`;
+
+      // Pricing
+      document.getElementById('detail-buy-label').textContent = buy.isEstimated
+        ? 'Estimasi Modal Beli (Rata-Rata)'
+        : 'Modal Beli Aktual';
+      document.getElementById('detail-buy-value').textContent = buy.amount > 0 ? formatIDR(buy.amount) : 'Belum diisi';
+
+      const min = toNonNegNumber(item.kisaranMin);
+      const max = toNonNegNumber(item.kisaranMax);
+      document.getElementById('detail-range-text').textContent = (min > 0 || max > 0)
+        ? `Kisaran beli tercatat: ${formatIDR(min)} – ${formatIDR(max)}`
+        : 'Kisaran beli belum diisi';
+
+      document.getElementById('detail-market-value').textContent = market > 0 ? formatIDR(market) : '-';
+      document.getElementById('detail-worth-value').textContent = worth > 0 ? formatIDR(worth) : '-';
+
+      // Release details if Sold / Giveaway / Trade
+      const releaseBox = document.getElementById('detail-release-box');
+      if (item.status === 'Sold' && item.release) {
+        const rel = item.release;
+        const received = rel.type === 'Giveaway' ? 0 : toNonNegNumber(rel.amount);
+        const pnl = received - buy.amount;
+        releaseBox.classList.remove('hidden');
+        document.getElementById('detail-release-type').textContent = rel.type || 'Sold';
+        document.getElementById('detail-release-recipient').textContent = rel.recipient || '-';
+        document.getElementById('detail-release-date').textContent = rel.date || '-';
+        document.getElementById('detail-release-amount').textContent = formatIDR(received);
+        document.getElementById('detail-release-pnl').textContent = formatSignedIDR(pnl);
+        document.getElementById('detail-release-notes').textContent = rel.notes || '';
+      } else {
+        releaseBox.classList.add('hidden');
+      }
+
+      document.getElementById('detail-shop').textContent = item.shop || '-';
+      document.getElementById('detail-date').textContent = item.date || '-';
+      document.getElementById('detail-notes').textContent = item.notes || 'Tidak ada catatan tambahan.';
+
+      // Bind modal action buttons
+      document.getElementById('detail-edit-btn').onclick = () => openEditItemModal(item.id);
+      document.getElementById('detail-release-btn').onclick = () => openReleaseModal(item.id);
+      document.getElementById('detail-delete-btn').onclick = () => deleteItemById(item.id);
+
+      openModal('detail-modal');
+    }
+
+    function buildItemVisualCardSVG(item) {
+      const isMerch = item.category === 'Anime Merch';
+      const bgStart = isMerch ? '#475569' : '#3f5873';
+      const bgEnd = isMerch ? '#1e293b' : '#273748';
+      const labelCat = escapeHTML((item.subCategory || item.category || 'PrOOF!').slice(0, 22));
+      const labelName = escapeHTML((item.name || 'Koleksi').slice(0, 24));
+      const labelSeries = escapeHTML((item.series || '').slice(0, 26));
+
+      return `
+        <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="${labelName}">
+          <defs>
+            <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgStart}" />
+              <stop offset="100%" stop-color="${bgEnd}" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="400" fill="url(#cardBg)" />
+          <circle cx="160" cy="145" r="78" fill="#ffffff" fill-opacity="0.08" />
+          <!-- Stylized silhouette mark -->
+          <path d="M145 102 C136 96 128 102 132 111 C135 116 141 113 144 111 C138 122 134 140 140 162 L180 162 C177 146 174 132 170 119 C167 107 157 101 145 102 Z" fill="#ffffff" fill-opacity="0.72" />
+          <circle cx="160" cy="126" r="14" fill="#ffffff" fill-opacity="0.16" />
+          <rect x="64" y="192" width="192" height="26" rx="13" fill="#ffffff" fill-opacity="0.14" />
+          <text x="160" y="209" text-anchor="middle" fill="#f8fafc" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">${labelCat}</text>
+          <text x="160" y="256" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800">${labelName}</text>
+          <text x="160" y="278" text-anchor="middle" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="11">${labelSeries}</text>
+          <text x="160" y="368" text-anchor="middle" fill="#94a3b8" font-family="'Cormorant Garamond', serif" font-size="16" font-weight="700" letter-spacing="2">PrOOF! VAULT</text>
+        </svg>
+      `;
+    }
+
+    function deleteItemById(itemId) {
+      const target = items.find((i) => i.id === itemId);
+      if (!target) return;
+
+      items = items.filter((i) => i.id !== itemId);
+      saveCollection();
+      closeModal('detail-modal');
+      updateTabCounts();
+      updatePortfolioAndStats();
+      renderList();
+      showToast(`"${target.name}" dihapus dari katalog.`);
+    }
+
+    // =======================================================================
+    // 10. RELEASE / ARCHIVE WORKFLOW (SOLD / GIVEAWAY / TRADE)
+    // =======================================================================
+    function openReleaseModal(itemId) {
+      const item = items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      closeModal('detail-modal');
+      const buy = getEffectiveBuyPrice(item);
+
+      document.getElementById('release-item-id').value = item.id;
+      document.getElementById('release-item-name').textContent = item.name;
+      document.getElementById('release-item-cost').textContent =
+        `Modal tercatat: ${formatIDR(buy.amount)}${buy.isEstimated ? ' (Est. Rata-Rata)' : ''}`;
+
+      const existingRel = item.release || {};
+      document.getElementById('release-type').value = existingRel.type || 'Sold';
+      document.getElementById('release-recipient').value = existingRel.recipient || '';
+      document.getElementById('release-amount').value =
+        existingRel.type === 'Giveaway'
+          ? 0
+          : (existingRel.amount !== undefined ? existingRel.amount : (toNonNegNumber(item.hargaMarket) || buy.amount || 0));
+      document.getElementById('release-date').value =
+        existingRel.date || new Date().toISOString().slice(0, 10);
+      document.getElementById('release-notes').value = existingRel.notes || '';
+
+      handleReleaseTypeChange();
+      openModal('release-modal');
+      setTimeout(() => document.getElementById('release-recipient').focus(), 60);
+    }
+
+    function handleReleaseTypeChange() {
+      const type = document.getElementById('release-type').value;
+      const amountInput = document.getElementById('release-amount');
+
+      if (type === 'Giveaway') {
+        amountInput.value = 0;
+        amountInput.disabled = true;
+        amountInput.classList.add('opacity-60', 'cursor-not-allowed');
+      } else {
+        amountInput.disabled = false;
+        amountInput.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+      refreshReleasePreview();
+    }
+
+    function refreshReleasePreview() {
+      const itemId = document.getElementById('release-item-id').value;
+      const item = items.find((i) => i.id === itemId);
+      const buyAmount = item ? getEffectiveBuyPrice(item).amount : 0;
+      const type = document.getElementById('release-type').value;
+      const received = type === 'Giveaway' ? 0 : toNonNegNumber(document.getElementById('release-amount').value);
+      const pnl = received - buyAmount;
+
+      const el = document.getElementById('release-pnl-preview');
+      el.textContent = formatSignedIDR(pnl);
+      el.className = pnl > 0
+        ? 'font-display font-extrabold text-sm text-emerald-700 dark:text-emerald-400'
+        : pnl < 0
+          ? 'font-display font-extrabold text-sm text-rose-700 dark:text-rose-400'
+          : 'font-display font-extrabold text-sm text-slate-800 dark:text-slate-100';
+    }
+
+    function handleReleaseSubmit(event) {
+      event.preventDefault();
+      const itemId = document.getElementById('release-item-id').value;
+      const idx = items.findIndex((i) => i.id === itemId);
+      if (idx === -1) return;
+
+      const type = document.getElementById('release-type').value;
+      const recipient = (document.getElementById('release-recipient').value || '').trim();
+      const amount = type === 'Giveaway' ? 0 : toNonNegNumber(document.getElementById('release-amount').value);
+      const date = document.getElementById('release-date').value || new Date().toISOString().slice(0, 10);
+      const notes = (document.getElementById('release-notes').value || '').trim();
+
+      if (!recipient) {
+        showToast('Nama pembeli atau penerima wajib diisi.', 'error');
+        return;
+      }
+
+      items[idx].status = 'Sold';
+      items[idx].release = {
+        type,
+        recipient,
+        amount,
+        date,
+        notes
+      };
+
+      saveCollection();
+      closeModal('release-modal');
+      activeTab = 'Sold';
+      updateTabCounts();
+      updatePortfolioAndStats();
+      renderList();
+      showToast(`"${items[idx].name}" dipindahkan ke Sold / GA (${type}).`);
+    }
+
+    // =======================================================================
+    // 11. BACKUP (.JSON), RESTORE & RESET DATA
+    // =======================================================================
+    function exportBackupJSON() {
+      const payload = {
+        app: 'PrOOF!',
+        fullName: 'Proud Owner Of Figure',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        subCategories,
+        items
+      };
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `proof-backup-${stamp}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh.');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedItems = Array.isArray(parsed)
+            ? parsed
+            : (Array.isArray(parsed.items) ? parsed.items : null);
+
+          if (!importedItems) {
+            throw new Error('Invalid format');
+          }
+
+          items = importedItems.map((raw, i) => ({
+            id: raw.id || `restored-${Date.now()}-${i}`,
+            name: String(raw.name || 'Item Tanpa Nama'),
+            series: String(raw.series || '-'),
+            category: raw.category === 'Anime Merch' ? 'Anime Merch' : 'Figure',
+            subCategory: String(raw.subCategory || 'Nendoroid'),
+            maker: String(raw.maker || ''),
+            status: ['Owned', 'Ordered', 'Wished', 'Sold'].includes(raw.status) ? raw.status : 'Owned',
+            condition: String(raw.condition || 'MISB'),
+            hargaBeli: raw.hargaBeli === null || raw.hargaBeli === undefined || raw.hargaBeli === '' ? null : toNonNegNumber(raw.hargaBeli),
+            kisaranMin: toNonNegNumber(raw.kisaranMin),
+            kisaranMax: toNonNegNumber(raw.kisaranMax),
+            hargaMarket: toNonNegNumber(raw.hargaMarket),
+            hargaWorth: toNonNegNumber(raw.hargaWorth),
+            shop: String(raw.shop || ''),
+            date: String(raw.date || ''),
+            imageUrl: String(raw.imageUrl || ''),
+            notes: String(raw.notes || ''),
+            release: raw.release || null,
+            createdAt: Number(raw.createdAt) || Date.now() - i * 1000
+          }));
+
+          if (parsed && parsed.subCategories) {
+            subCategories = cloneSubcats(parsed.subCategories);
+          }
+          items.forEach((it) => {
+            if (it.subCategory && !subCategories[it.category].includes(it.subCategory)) {
+              subCategories[it.category].push(it.subCategory);
+            }
+          });
+
+          saveSubcategories();
+          saveCollection();
+          syncAllSubcategorySelects();
+          updateTabCounts();
+          updatePortfolioAndStats();
+          renderList();
+          showToast(`Berhasil memulihkan ${items.length} data koleksi.`);
+        } catch (_err) {
+          showToast('File JSON tidak valid atau rusak.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetDataModal() {
+      openModal('reset-modal');
+    }
+
+    function confirmResetAllData() {
+      items = [];
+      saveCollection();
+      closeModal('reset-modal');
+      updateTabCounts();
+      updatePortfolioAndStats();
+      renderList();
+      showToast('Semua data koleksi dikosongkan. Siap mulai dari 0.');
+    }
+
+    // =======================================================================
+    // 12. MODAL HELPERS, TOAST & ESCAPE KEY
+    // =======================================================================
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      renderIcons();
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const baseClasses = variant === 'error'
+        ? 'bg-rose-600 text-white border-rose-700'
+        : 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-2 animate-fade-up ${baseClasses}`;
+      toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['item-modal', 'detail-modal', 'release-modal', 'reset-modal'].forEach((id) => closeModal(id));
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
